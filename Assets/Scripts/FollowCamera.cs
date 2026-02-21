@@ -44,9 +44,9 @@ public class FollowCamera : MonoBehaviour
         if (rotateWithMovement)
         {
             Rigidbody rb = target.GetComponent<Rigidbody>();
-            if (rb != null && rb.velocity.sqrMagnitude > 0.5f)
+            if (rb != null && rb.linearVelocity.sqrMagnitude > 0.5f)
             {
-                Vector3 moveDir = rb.velocity;
+                Vector3 moveDir = rb.linearVelocity;
                 moveDir.y = 0f;
                 if (moveDir.sqrMagnitude > 0.01f)
                     lookRotation = Quaternion.LookRotation(moveDir.normalized);

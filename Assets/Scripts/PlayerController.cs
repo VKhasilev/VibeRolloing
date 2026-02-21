@@ -56,14 +56,14 @@ public class PlayerController : MonoBehaviour
         _rb.AddForce(force);
 
         // Clamp horizontal speed (use .velocity for broad Unity version compatibility)
-        Vector3 vel = _rb.velocity;
+        Vector3 vel = _rb.linearVelocity;
         float y = vel.y;
         vel.y = 0f;
         if (vel.sqrMagnitude > maxSpeed * maxSpeed)
         {
             vel = vel.normalized * maxSpeed;
             vel.y = y;
-            _rb.velocity = vel;
+            _rb.linearVelocity = vel;
         }
     }
 
@@ -101,7 +101,8 @@ public class PlayerController : MonoBehaviour
             Debug.LogWarning("PlayerController: No keyboard focus. Click the Game window to use WASD.");
         }
 #endif
-        // Fallback when new Input System isn't active (e.g. Both or Old)
+#if !ENABLE_INPUT_SYSTEM
+        // Legacy fallback only when old Input Manager is active (not when Input System package is the only handler)
         if (Mathf.Approximately(h, 0f) && Mathf.Approximately(v, 0f))
         {
             if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) v += 1f;
@@ -109,6 +110,7 @@ public class PlayerController : MonoBehaviour
             if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) h -= 1f;
             if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) h += 1f;
         }
+#endif
 
         Vector3 dir = new Vector3(h, 0f, v);
         return dir.sqrMagnitude > 0.01f ? dir.normalized : Vector3.zero;

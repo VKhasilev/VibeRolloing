@@ -8,7 +8,6 @@ using UnityEditor;
 public static class SceneSetup
 {
     private const string MenuPath = "Tools/VibeRolling/Setup Rolling Ball Scene";
-    private const string BuildSettingsMenuPath = "Tools/VibeRolling/Configure Build (Landscape + Bundle ID)";
     private const string PhysicsFolder = "Assets/Physics";
     private const string BallMaterialPath = "Assets/Physics/BallPhysicMaterial.asset";
 
@@ -26,7 +25,7 @@ public static class SceneSetup
             Undo.RegisterCreatedObjectUndo(ground, "Create Ground");
         }
 
-        // 2. PhysicMaterial for ball
+        // 2. PhysicsMaterial for ball
         PhysicsMaterial ballMaterial = EnsureBallPhysicMaterial();
 
         // 3. Player (Sphere with Rigidbody + PlayerController)
@@ -169,28 +168,5 @@ public static class SceneSetup
         AssetDatabase.CreateAsset(mat, BallMaterialPath);
         AssetDatabase.SaveAssets();
         return mat;
-    }
-
-    /// <summary>
-    /// Locks orientation to Landscape and sets a default Bundle Identifier for iOS/Android.
-    /// Edit the bundleId constant below for your app, then run: Tools > VibeRolling > Configure Build
-    /// </summary>
-    [MenuItem(BuildSettingsMenuPath)]
-    public static void ConfigureBuildSettings()
-    {
-        // Edit this for your app
-        const string bundleId = "com.yourcompany.viberolling";
-
-        // Lock to landscape
-        PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
-        PlayerSettings.allowedAutorotateToPortrait = false;
-        PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
-        PlayerSettings.allowedAutorotateToLandscapeLeft = true;
-        PlayerSettings.allowedAutorotateToLandscapeRight = true;
-
-        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, bundleId);
-        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, bundleId);
-
-        Debug.Log($"Build settings updated: Orientation = Landscape, Bundle ID = {bundleId}. You can change Bundle ID in Edit > Project Settings > Player.");
     }
 }
